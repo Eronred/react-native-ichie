@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="A Calendar element goes into a TypeScript core, which turns 42 days into a flat list of cells with fewer than ten styles. One native view paints that list, one list per change. A day is painted in eight layers: shape, fill, border, ring, label, lines, glyph, dots.">
+<rect width="960" height="500" rx="24" fill="#fbfaf7"/>
+<text x="54" y="62" font-size="23" font-weight="700" fill="#16254a" text-anchor="start">A month is one native view</text>
+<text x="906" y="62" font-size="13" font-weight="400" fill="#8a8f9c" text-anchor="end">react-native-ichie</text>
+<rect x="54" y="118" width="296" height="150" rx="12" fill="#16254a"/>
+<circle cx="74" cy="138" r="3.5" fill="#8f9bbd"/>
+<circle cx="86" cy="138" r="3.5" fill="#8f9bbd"/>
+<circle cx="98" cy="138" r="3.5" fill="#8f9bbd"/>
+<text x="118" y="142.5" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">App.tsx</text>
+<text x="74" y="176" font-size="14" fill="#e8ecf7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">&lt;Calendar</text>
+<text x="74" y="200" font-size="14" fill="#e8ecf7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">  theme={theme}</text>
+<text x="74" y="224" font-size="14" fill="#e8ecf7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" xml:space="preserve">  days={days} /&gt;</text>
+<path d="M358 166 H412" stroke="#f0b429" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M410 160 L420 166 L410 172 Z" fill="#f0b429"/>
+<rect x="426" y="118" width="232" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<text x="444" y="148" font-size="16" font-weight="700" fill="#16254a" text-anchor="start">TypeScript core</text>
+<text x="444" y="170" font-size="12.5" font-weight="400" fill="#8a8f9c" text-anchor="start">42 days, one flat list of cells</text>
+<rect x="440" y="182" width="170" height="24" rx="5" fill="#fbe9b7" stroke="#f0b429" stroke-width="1.5"/>
+<text x="450" y="198.5" font-size="12" font-weight="400" fill="#16254a" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">fewer than 10 styles</text>
+<path d="M542 118 V92 Q542 84 550 84 H794 Q802 84 802 92 V104" fill="none" stroke="#8a8f9c" stroke-width="2"/>
+<path d="M796 102 L802 113 L808 102 Z" fill="#8a8f9c"/>
+<text x="672" y="76" font-size="12" font-weight="400" fill="#8a8f9c" text-anchor="middle">one list per change</text>
+<rect x="734" y="116" width="136" height="170" rx="22" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<rect x="784" y="126" width="36" height="7" rx="3.5" fill="#16254a"/>
+<rect x="750" y="150" width="104" height="110" rx="8" fill="#3f6fd8"/>
+<text x="802" y="202" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1 native</text>
+<text x="802" y="219" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">view</text>
+<text x="54" y="330" font-size="13" font-weight="400" fill="#8a8f9c" text-anchor="start">Each day is painted in layers, in this order</text>
+<rect x="54" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="132" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="132" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">1</text>
+<text x="102.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">shape</text>
+<rect x="162" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="240" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="240" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">2</text>
+<text x="210.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">fill</text>
+<rect x="270" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="348" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="348" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">3</text>
+<text x="318.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">border</text>
+<rect x="378" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="456" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="456" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">4</text>
+<text x="426.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">ring</text>
+<rect x="486" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="564" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="564" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">5</text>
+<text x="534.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">label</text>
+<rect x="594" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="672" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="672" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">6</text>
+<text x="642.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">lines</text>
+<rect x="702" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="780" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="780" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">7</text>
+<text x="750.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">glyph</text>
+<rect x="810" y="346" width="96" height="100" rx="10" fill="#ffffff" stroke="#16254a" stroke-width="3"/>
+<circle cx="888" cy="364" r="9" fill="none" stroke="#8a8f9c" stroke-width="1.5"/>
+<text x="888" y="368" font-size="10.5" font-weight="600" fill="#8a8f9c" text-anchor="middle">8</text>
+<text x="858.0" y="408" font-size="14" font-weight="700" fill="#16254a" text-anchor="middle">dots</text>
+</svg>
