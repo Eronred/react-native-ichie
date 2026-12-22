@@ -1,6 +1,6 @@
 {
   "name": "react-native-ichie",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fast, native-drawn, fully stylable calendar for React Native and Expo",
   "main": "build/index.js",
   "types": "build/index.d.ts",
