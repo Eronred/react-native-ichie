@@ -37,11 +37,12 @@ list of names).
 `CellStyle` keys: `shape` (`'none' | 'circle' | 'roundedRect'`), `cornerRadius`, `inset`,
 `backgroundColor`, `borderColor`, `borderWidth`, `fillColor`, `ringColor`, `ringWidth`,
 `ringGap`, `textColor`, `fontSize`, `fontWeight`, `fontFamily`, `labelAlign`
-(`'center' | 'topLeft'`), `showLabel`, `lineColor`, `lineFontSize`, `maxLines`,
+(`'center' | 'topLeft'`), `showLabel`, `lineColor`, `lineFontSize`, `lineFontFamily`, `lineFontWeight`,
+`showLineBar` (`false` drops the colored bar and centers the text), `maxLines`,
 `glyphSize`, `dotSize`, `dotSpacing`, `dotOffset`, `periodHeight`, `showWeekday`,
 `captionColor`, `captionFontSize`, `captionTransform`, `badgeColor`, `badgeTextColor`,
 `badgeFontSize`, `progressColor`, `progressTrackColor`, `progressWidth`, `opacity`.
-`fontFamily` is a font the app ships; on iOS also `'ui-rounded'`, `'ui-serif'` and
+`fontFamily` is a font the app ships, by the name a `Text` would use (expo-font names too); on iOS also `'ui-rounded'`, `'ui-serif'` and
 `'ui-monospace'` (the system font in that design), which Android does not have.
 Check the installed types for the exact list.
 

@@ -39,8 +39,9 @@ export interface CellStyle {
   fontSize?: number;
   fontWeight?: '300' | '400' | '500' | '600' | '700' | '800' | '900';
   /**
-   * A font the app ships, by name. On iOS also 'ui-rounded', 'ui-serif' and
-   * 'ui-monospace': the system font in that design.
+   * A font the app ships, by the name a `Text` would use: a family, or the name it was
+   * loaded under with expo-font. On iOS also 'ui-rounded', 'ui-serif' and 'ui-monospace':
+   * the system font in that design.
    */
   fontFamily?: string;
   /** 'center' (default) or 'topLeft' (agenda-style cells with lines below the number). */
@@ -50,6 +51,15 @@ export interface CellStyle {
   /** Text lines under the label (`DayData.lines`). */
   lineColor?: ColorValue;
   lineFontSize?: number;
+  /** Default: `fontFamily`. For fonts that ship each weight under a name of its own. */
+  lineFontFamily?: string;
+  /** Default '600'. */
+  lineFontWeight?: CellStyle['fontWeight'];
+  /**
+   * The colored bar before each line. Default true. Without it the lines follow
+   * `labelAlign`, so they are centered under a centered day number.
+   */
+  showLineBar?: boolean;
   maxLines?: number;
   /** Size of `DayData.glyph` (emoji or short text drawn in the center). */
   glyphSize?: number;
@@ -85,8 +95,9 @@ export interface DayPeriod {
   position?: 'start' | 'middle' | 'end' | 'single';
 }
 
-export type ResolvedCellStyle = Required<Omit<CellStyle, 'fontFamily'>> & {
+export type ResolvedCellStyle = Required<Omit<CellStyle, 'fontFamily' | 'lineFontFamily'>> & {
   fontFamily: string | null;
+  lineFontFamily: string | null;
 };
 
 /** Per-day content and overrides. Keep these small; put shared looks in `theme.variants`. */
@@ -279,6 +290,8 @@ export interface CalendarProps {
 
 /** Adjustments to the built-in header. */
 export interface CalendarHeaderOptions {
+  /** Laid over the title's own style, for its font, size or color. */
+  titleStyle?: StyleProp<TextStyle>;
   /** Title format in month mode. Default `{ month: 'long', year: 'numeric' }`. */
   monthFormat?: Intl.DateTimeFormatOptions;
   /** Previous and next arrows. Default true. */

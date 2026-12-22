@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { ActivityIndicator, Text } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text } from 'react-native';
 import { act, create } from 'react-test-renderer';
 
 import { PageHeader } from '../CalendarHeader';
@@ -58,6 +58,16 @@ describe('header prop', () => {
   it('draws custom arrows', () => {
     const root = render({ renderArrow: (direction) => <Text>{direction}</Text> });
     expect(texts(root)).toEqual(expect.arrayContaining(['previous', 'next']));
+  });
+
+  it('lays `titleStyle` over the style of the title', () => {
+    const root = render({ titleStyle: { fontFamily: 'inter-medium', fontWeight: '500' } });
+    const title = root.root.findAllByType(Text).find((node) => node.props.children === 'July 2026');
+    expect(StyleSheet.flatten(title?.props.style)).toMatchObject({
+      fontFamily: 'inter-medium',
+      fontWeight: '500',
+      fontSize: 16,
+    });
   });
 
   it('hands the page to a function', () => {

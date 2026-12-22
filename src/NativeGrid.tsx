@@ -59,6 +59,10 @@ interface NativeStyle {
   labelHidden: boolean;
   lineColor: number;
   lineFontSize: number;
+  /** Omitted when it is `fontFamily`. */
+  lineFontFamily?: string;
+  lineFontWeight: number;
+  lineBarHidden: boolean;
   maxLines: number;
   glyphSize: number;
   dotSize: number;
@@ -150,6 +154,9 @@ export function toNativePayload(
     labelHidden: !s.showLabel,
     lineColor: color(s.lineColor),
     lineFontSize: s.lineFontSize,
+    ...(s.lineFontFamily ? { lineFontFamily: s.lineFontFamily } : null),
+    lineFontWeight: Number(s.lineFontWeight),
+    lineBarHidden: !s.showLineBar,
     maxLines: s.maxLines,
     glyphSize: s.glyphSize,
     dotSize: s.dotSize,

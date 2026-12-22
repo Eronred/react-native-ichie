@@ -57,6 +57,9 @@ class StyleRecord : Record {
   @Field val labelHidden: Boolean = false
   @Field val lineColor: Int = 0
   @Field val lineFontSize: Double = 8.0
+  @Field val lineFontFamily: String? = null
+  @Field val lineFontWeight: Int = 600
+  @Field val lineBarHidden: Boolean = false
   @Field val maxLines: Int = 3
   @Field val glyphSize: Double = 18.0
   @Field val dotSize: Double = 4.0

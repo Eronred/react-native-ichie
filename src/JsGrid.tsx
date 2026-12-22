@@ -315,7 +315,13 @@ function DefaultCell({
             <Text
               allowFontScaling={false}
               numberOfLines={1}
-              style={{ color: s.captionColor, fontSize: s.captionFontSize, marginBottom: 2 }}>
+              style={{
+                color: s.captionColor,
+                fontSize: s.captionFontSize,
+                fontWeight: '500',
+                fontFamily: s.fontFamily ?? undefined,
+                marginBottom: 2,
+              }}>
               {cell.caption}
             </Text>
           )}
@@ -342,14 +348,16 @@ function DefaultCell({
             const lineColor = typeof line === 'string' ? s.lineColor : (line.color ?? s.lineColor);
             return (
               <View key={i} style={styles.line}>
-                <View
-                  style={{
-                    width: 2,
-                    height: s.lineFontSize,
-                    backgroundColor: lineColor,
-                    marginRight: 2,
-                  }}
-                />
+                {s.showLineBar && (
+                  <View
+                    style={{
+                      width: 2,
+                      height: s.lineFontSize,
+                      backgroundColor: lineColor,
+                      marginRight: 2,
+                    }}
+                  />
+                )}
                 <Text
                   allowFontScaling={false}
                   numberOfLines={1}
@@ -357,7 +365,9 @@ function DefaultCell({
                     flex: 1,
                     fontSize: s.lineFontSize,
                     color: s.lineColor,
-                    fontWeight: '600',
+                    fontWeight: s.lineFontWeight,
+                    fontFamily: s.lineFontFamily ?? s.fontFamily ?? undefined,
+                    textAlign: s.showLineBar || topLeft ? undefined : 'center',
                   }}>
                   {text}
                 </Text>
@@ -370,7 +380,12 @@ function DefaultCell({
             <Text
               allowFontScaling={false}
               numberOfLines={1}
-              style={{ color: s.badgeTextColor, fontSize: s.badgeFontSize, fontWeight: '700' }}>
+              style={{
+                color: s.badgeTextColor,
+                fontSize: s.badgeFontSize,
+                fontWeight: '700',
+                fontFamily: s.fontFamily ?? undefined,
+              }}>
               {data.badge}
             </Text>
           </View>

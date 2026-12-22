@@ -14,6 +14,8 @@ export interface CalendarHeaderProps {
   /** Previous and next arrows. Default true. */
   showArrows?: boolean;
   renderArrow?: CalendarHeaderOptions['renderArrow'];
+  /** Laid over the title's own style, for its font, size or color. */
+  titleStyle?: CalendarHeaderOptions['titleStyle'];
   /** Shows an activity indicator next to the title. */
   loading?: boolean;
   /** For the arrows' accessibility labels. */
@@ -27,6 +29,7 @@ export function CalendarHeader({
   onNext,
   showArrows = true,
   renderArrow,
+  titleStyle,
   loading,
   locale,
 }: CalendarHeaderProps) {
@@ -58,7 +61,7 @@ export function CalendarHeader({
           accessibilityRole="header"
           accessibilityLiveRegion="polite"
           numberOfLines={1}
-          style={[styles.title, { color: palette.text }]}>
+          style={[styles.title, { color: palette.text }, titleStyle]}>
           {title}
         </Text>
         {loading && (

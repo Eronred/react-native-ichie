@@ -51,6 +51,9 @@ struct StyleRecord: Record {
   @Field var labelHidden: Bool = false
   @Field var lineColor: Int = 0
   @Field var lineFontSize: Double = 8
+  @Field var lineFontFamily: String?
+  @Field var lineFontWeight: Int = 600
+  @Field var lineBarHidden: Bool = false
   @Field var maxLines: Int = 3
   @Field var glyphSize: Double = 18
   @Field var dotSize: Double = 4
