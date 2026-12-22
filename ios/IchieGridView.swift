@@ -364,8 +364,8 @@ final class GridCanvasView: UIView {
 
     // 5. Label, glyph and lines
     let textColor = color(style.textColor) ?? .clear
-    let labelFont = font(style: style, size: CGFloat(style.fontSize), weight: style.fontWeight)
-    let lineFont = font(style: style, size: CGFloat(style.lineFontSize), weight: 600)
+    let labelFont = font(family: style.fontFamily, size: CGFloat(style.fontSize), weight: style.fontWeight)
+    let lineFont = font(family: style.lineFontFamily ?? style.fontFamily, size: CGFloat(style.lineFontSize), weight: style.lineFontWeight)
     let glyph = cell.glyph ?? ""
     let hasGlyph = !glyph.isEmpty
     let showLabel = !style.labelHidden && !(hasGlyph && !style.labelTopLeft)
@@ -373,7 +373,7 @@ final class GridCanvasView: UIView {
     let lineSpacing: CGFloat = 2
     let lineTextColor = color(style.lineColor) ?? .clear
     let caption = cell.caption ?? ""
-    let captionFont = font(style: style, size: CGFloat(style.captionFontSize), weight: 500)
+    let captionFont = font(family: style.fontFamily, size: CGFloat(style.captionFontSize), weight: 500)
     let captionColor = color(style.captionColor) ?? .clear
     let captionGap: CGFloat = 2
 
@@ -394,7 +394,7 @@ final class GridCanvasView: UIView {
       for line in lines {
         y += lineSpacing
         if y + lineFont.lineHeight > shape.maxY - 2 { break }
-        drawLine(line, font: lineFont, textColor: lineTextColor, x: shape.minX + padX, y: y, width: width)
+        drawLine(line, style: style, font: lineFont, textColor: lineTextColor, x: shape.minX + padX, y: y, width: width)
         y += lineFont.lineHeight
       }
       if hasGlyph {
@@ -423,14 +423,14 @@ final class GridCanvasView: UIView {
       }
       for line in lines {
         y += lineSpacing
-        drawLine(line, font: lineFont, textColor: lineTextColor, x: shape.minX + 4, y: y, width: shape.width - 8)
+        drawLine(line, style: style, font: lineFont, textColor: lineTextColor, x: shape.minX + 4, y: y, width: shape.width - 8)
         y += lineFont.lineHeight
       }
     }
 
     // 6. Badge: a band across the bottom of the shape
     if let badge = cell.badge, !badge.isEmpty {
-      let badgeFont = font(style: style, size: CGFloat(style.badgeFontSize), weight: 700)
+      let badgeFont = font(family: style.fontFamily, size: CGFloat(style.badgeFontSize), weight: 700)
       let band = CGRect(x: shape.minX, y: shape.maxY - badgeFont.lineHeight - 4,
                         width: shape.width, height: badgeFont.lineHeight + 4)
       ctx.saveGState()
@@ -494,7 +494,15 @@ final class GridCanvasView: UIView {
     }
   }
 
-  private func drawLine(_ line: LineRecord, font: UIFont, textColor: UIColor, x: CGFloat, y: CGFloat, width: CGFloat) {
+  private func drawLine(
+    _ line: LineRecord, style: StyleRecord, font: UIFont, textColor: UIColor, x: CGFloat, y: CGFloat, width: CGFloat
+  ) {
+    if style.lineBarHidden {
+      let leading: NSTextAlignment = isRTL ? .right : .left
+      drawText(line.t, font: font, color: textColor, alignment: style.labelTopLeft ? leading : .center,
+               in: CGRect(x: x, y: y, width: max(0, width), height: font.lineHeight))
+      return
+    }
     let bar: CGFloat = 2
     let leading = isRTL ? x + width - bar : x
     if let c = color(line.c) {
@@ -518,22 +526,37 @@ final class GridCanvasView: UIView {
     )
   }
 
-  private func font(style: StyleRecord, size: CGFloat, weight: Int) -> UIFont {
-    let key = "\(style.fontFamily ?? "")|\(size)|\(weight)"
+  private func font(family: String?, size: CGFloat, weight: Int) -> UIFont {
+    let key = "\(family ?? "")|\(size)|\(weight)"
     if let cached = fontCache[key] { return cached }
     var result: UIFont?
-    if let family = style.fontFamily, !family.isEmpty {
+    if let family, !family.isEmpty {
       if let design = systemDesign(family) {
         // The system font in another design, as React Native's own text does.
         let system = UIFont.systemFont(ofSize: size, weight: fontWeight(weight))
         result = system.fontDescriptor.withDesign(design).map { UIFont(descriptor: $0, size: size) }
       } else {
-        result = UIFont(name: family, size: size)
+        result = appFont(family, size: size, weight: fontWeight(weight))
       }
     }
     let resolved = result ?? UIFont.systemFont(ofSize: size, weight: fontWeight(weight))
     fontCache[key] = resolved
     return resolved
+  }
+
+  /// A font the app ships, found as React Native's own text finds it: the face of the family
+  /// nearest to the weight, or the face of that name. Asking for the family also finds the names
+  /// expo-font loads fonts under, which `UIFont(name:)` does not know.
+  private func appFont(_ family: String, size: CGFloat, weight: UIFont.Weight) -> UIFont? {
+    let faces = UIFont.fontNames(forFamilyName: family).compactMap { UIFont(name: $0, size: size) }
+    let slanted: UIFontDescriptor.SymbolicTraits = [.traitItalic, .traitCondensed]
+    let upright = faces.filter { $0.fontDescriptor.symbolicTraits.isDisjoint(with: slanted) }
+    func distance(_ font: UIFont) -> CGFloat {
+      let traits = font.fontDescriptor.object(forKey: .traits) as? [UIFontDescriptor.TraitKey: Any]
+      let own = (traits?[.weight] as? NSNumber).map { CGFloat($0.doubleValue) } ?? 0
+      return abs(own - weight.rawValue)
+    }
+    return (upright.isEmpty ? faces : upright).min { distance($0) < distance($1) } ?? UIFont(name: family, size: size)
   }
 
   private func systemDesign(_ family: String) -> UIFontDescriptor.SystemDesign? {

@@ -18,6 +18,8 @@ android {
 }
 
 dependencies {
+  // Finds the fonts the app ships (ReactFontManager).
+  implementation 'com.facebook.react:react-android'
   // One accessibility node per day (ExploreByTouchHelper).
   implementation 'androidx.core:core-ktx:1.13.1'
   implementation 'androidx.customview:customview:1.1.0'

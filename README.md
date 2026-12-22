@@ -73,12 +73,13 @@ const days = {
 `CellStyle` (theme entries): `shape`, `cornerRadius`, `inset`, `backgroundColor`,
 `borderColor`, `borderWidth`, `fillColor`, `ringColor`, `ringWidth`, `ringGap`,
 `textColor`, `fontSize`, `fontWeight`, `fontFamily`, `labelAlign`, `showLabel`,
-`lineColor`, `lineFontSize`, `maxLines`, `glyphSize`, `dotSize`, `progressColor`,
-`progressTrackColor`, `progressWidth`, `opacity`.
+`lineColor`, `lineFontSize`, `lineFontFamily`, `lineFontWeight`, `showLineBar`,
+`maxLines`, `glyphSize`, `dotSize`, `progressColor`, `progressTrackColor`, `progressWidth`, `opacity`.
 
-`fontFamily` is a font the app ships, by name. On iOS it also takes `'ui-rounded'`,
+`fontFamily` is a font the app ships, by the name a `Text` would use: a family, or the name
+it was loaded under with expo-font. On iOS it also takes `'ui-rounded'`,
 `'ui-serif'` and `'ui-monospace'`: the system font in that design. Android has no such
-names; leave it unset there.
+names; leave it unset there. The lines take it too, unless they have a `lineFontFamily`.
 
 `DayData` (per day): `variant`, `fill` (0–1), `progress` (0–1, an arc around the day),
 `image` (a URL, a file path or `require('./photo.png')`, filling the shape), `lines`,
@@ -197,7 +198,7 @@ Pure functions. Monthly rules on the 31st skip shorter months, as RFC 5545 does.
   to the visible one are mounted. It mirrors in RTL.
 - `header` adds a title with previous/next arrows. Pass a function to render your own from
   `{ mode, month, date, title, previous, next }`, or an object to tune the default one:
-  `header={{ monthFormat, showArrows, renderArrow, loading }}`.
+  `header={{ monthFormat, showArrows, renderArrow, titleStyle, loading }}`.
 - `month` / `date` say which page to show; change them and the calendar goes there.
   A ref gives `previous()`, `next()` and `goTo(date)`.
 

@@ -21,6 +21,7 @@ import android.widget.Button
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.customview.widget.ExploreByTouchHelper
+import com.facebook.react.common.assets.ReactFontManager
 import expo.modules.kotlin.AppContext
 import expo.modules.kotlin.viewevent.EventDispatcher
 import expo.modules.kotlin.views.ExpoView
@@ -439,7 +440,7 @@ class IchieGridView(context: Context, appContext: AppContext) : ExpoView(context
     val lineSize = style.lineFontSize.toFloat() * density
     val glyphSize = style.glyphSize.toFloat() * density
     val labelTypeface = typeface(style.fontFamily, style.fontWeight)
-    val lineTypeface = typeface(style.fontFamily, 600)
+    val lineTypeface = typeface(style.lineFontFamily ?: style.fontFamily, style.lineFontWeight)
     val caption = cell.caption ?: ""
     val captionSize = style.captionFontSize.toFloat() * density
     val captionTypeface = typeface(style.fontFamily, 500)
@@ -463,7 +464,7 @@ class IchieGridView(context: Context, appContext: AppContext) : ExpoView(context
         y += lineSpacing
         val h = setText(lineSize, lineTypeface, style.lineColor)
         if (y + h > shape.bottom - 2f * density) break
-        drawLine(canvas, line, shape.left + padX, y, width, h)
+        drawLine(canvas, line, style, shape.left + padX, y, width, h)
         y += h
       }
       if (hasGlyph) {
@@ -494,7 +495,7 @@ class IchieGridView(context: Context, appContext: AppContext) : ExpoView(context
       for (line in lines) {
         y += lineSpacing
         setText(lineSize, lineTypeface, style.lineColor)
-        drawLine(canvas, line, shape.left + 4f * density, y, shape.width() - 8f * density, lineHeight)
+        drawLine(canvas, line, style, shape.left + 4f * density, y, shape.width() - 8f * density, lineHeight)
         y += lineHeight
       }
     }
@@ -600,7 +601,13 @@ class IchieGridView(context: Context, appContext: AppContext) : ExpoView(context
     canvas.drawText(fitted, x, baseline, textPaint)
   }
 
-  private fun drawLine(canvas: Canvas, line: LineRecord, x: Float, y: Float, width: Float, height: Float) {
+  private fun drawLine(
+    canvas: Canvas, line: LineRecord, style: StyleRecord, x: Float, y: Float, width: Float, height: Float
+  ) {
+    if (style.lineBarHidden) {
+      drawText(canvas, line.t, x, y, width, if (style.labelTopLeft) Paint.Align.LEFT else Paint.Align.CENTER)
+      return
+    }
     val bar = 2f * density
     val barGap = 2f * density
     val barLeft = if (isRtl) x + width - bar else x
@@ -614,12 +621,29 @@ class IchieGridView(context: Context, appContext: AppContext) : ExpoView(context
   private fun typeface(family: String?, weight: Int): Typeface {
     val key = "${family ?: ""}|$weight"
     return typefaceCache.getOrPut(key) {
-      val base = if (family.isNullOrEmpty()) Typeface.DEFAULT else Typeface.create(family, Typeface.NORMAL)
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        Typeface.create(base, weight.coerceIn(1, 1000), false)
-      } else {
-        Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
-      }
+      if (family.isNullOrEmpty()) weighted(Typeface.DEFAULT, weight) else namedTypeface(family, weight)
     }
   }
+
+  /**
+   * A font the app ships, found as React Native's own text finds it: loaded with expo-font,
+   * registered natively or in `assets/fonts`. Otherwise a system family.
+   */
+  private fun namedTypeface(family: String, weight: Int): Typeface {
+    val fonts = ReactFontManager.getInstance()
+    val bold = weight >= 700
+    val found = fonts.getTypeface(family, weight, false, context.assets)
+    if (found != Typeface.create(family, if (bold) Typeface.BOLD else Typeface.NORMAL)) return found
+    // Nothing was found under the name, or an app font without a bold face.
+    val system = Typeface.create(family, Typeface.NORMAL)
+    val regular = if (bold) fonts.getTypeface(family, 400, false, context.assets) else found
+    return if (regular != system) regular else weighted(system, weight)
+  }
+
+  private fun weighted(base: Typeface, weight: Int): Typeface =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      Typeface.create(base, weight.coerceIn(1, 1000), false)
+    } else {
+      Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+    }
 }
